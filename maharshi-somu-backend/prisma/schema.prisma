@@ -1,0 +1,33 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Objective {
+  id           String        @id @default(uuid())
+  title        String
+  isCompleted  Boolean       @default(false)
+  createdAt    DateTime?     @default(now()) @db.Timestamptz(6)
+  keyResults   KeyResult[]
+  okrEmbedding OkrEmbedding?
+}
+
+model KeyResult {
+  id          String    @id @default(uuid())
+  description String
+  progress    Int       @default(0)
+  objectiveId String
+  objective   Objective @relation(fields: [objectiveId], references: [id], onDelete: Cascade)
+}
+
+model OkrEmbedding {
+  id          Int                    @id @default(autoincrement())
+  objectiveId String                 @unique
+  objective   Objective              @relation(fields: [objectiveId], references: [id], onDelete: Cascade)
+  embedding   Unsupported("vector")?
+}

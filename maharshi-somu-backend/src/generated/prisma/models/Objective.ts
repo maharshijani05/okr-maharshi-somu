@@ -175,6 +175,7 @@ export type ObjectiveWhereInput = {
   isCompleted?: Prisma.BoolFilter<"Objective"> | boolean
   createdAt?: Prisma.DateTimeNullableFilter<"Objective"> | Date | string | null
   keyResults?: Prisma.KeyResultListRelationFilter
+  okrEmbedding?: Prisma.XOR<Prisma.OkrEmbeddingNullableScalarRelationFilter, Prisma.OkrEmbeddingWhereInput> | null
 }
 
 export type ObjectiveOrderByWithRelationInput = {
@@ -183,6 +184,7 @@ export type ObjectiveOrderByWithRelationInput = {
   isCompleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   keyResults?: Prisma.KeyResultOrderByRelationAggregateInput
+  okrEmbedding?: Prisma.OkrEmbeddingOrderByWithRelationInput
 }
 
 export type ObjectiveWhereUniqueInput = Prisma.AtLeast<{
@@ -194,6 +196,7 @@ export type ObjectiveWhereUniqueInput = Prisma.AtLeast<{
   isCompleted?: Prisma.BoolFilter<"Objective"> | boolean
   createdAt?: Prisma.DateTimeNullableFilter<"Objective"> | Date | string | null
   keyResults?: Prisma.KeyResultListRelationFilter
+  okrEmbedding?: Prisma.XOR<Prisma.OkrEmbeddingNullableScalarRelationFilter, Prisma.OkrEmbeddingWhereInput> | null
 }, "id">
 
 export type ObjectiveOrderByWithAggregationInput = {
@@ -222,6 +225,7 @@ export type ObjectiveCreateInput = {
   isCompleted?: boolean
   createdAt?: Date | string | null
   keyResults?: Prisma.KeyResultCreateNestedManyWithoutObjectiveInput
+  okrEmbedding?: Prisma.OkrEmbeddingCreateNestedOneWithoutObjectiveInput
 }
 
 export type ObjectiveUncheckedCreateInput = {
@@ -230,6 +234,7 @@ export type ObjectiveUncheckedCreateInput = {
   isCompleted?: boolean
   createdAt?: Date | string | null
   keyResults?: Prisma.KeyResultUncheckedCreateNestedManyWithoutObjectiveInput
+  okrEmbedding?: Prisma.OkrEmbeddingUncheckedCreateNestedOneWithoutObjectiveInput
 }
 
 export type ObjectiveUpdateInput = {
@@ -238,6 +243,7 @@ export type ObjectiveUpdateInput = {
   isCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   keyResults?: Prisma.KeyResultUpdateManyWithoutObjectiveNestedInput
+  okrEmbedding?: Prisma.OkrEmbeddingUpdateOneWithoutObjectiveNestedInput
 }
 
 export type ObjectiveUncheckedUpdateInput = {
@@ -246,6 +252,7 @@ export type ObjectiveUncheckedUpdateInput = {
   isCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   keyResults?: Prisma.KeyResultUncheckedUpdateManyWithoutObjectiveNestedInput
+  okrEmbedding?: Prisma.OkrEmbeddingUncheckedUpdateOneWithoutObjectiveNestedInput
 }
 
 export type ObjectiveCreateManyInput = {
@@ -321,11 +328,26 @@ export type ObjectiveUpdateOneRequiredWithoutKeyResultsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ObjectiveUpdateToOneWithWhereWithoutKeyResultsInput, Prisma.ObjectiveUpdateWithoutKeyResultsInput>, Prisma.ObjectiveUncheckedUpdateWithoutKeyResultsInput>
 }
 
+export type ObjectiveCreateNestedOneWithoutOkrEmbeddingInput = {
+  create?: Prisma.XOR<Prisma.ObjectiveCreateWithoutOkrEmbeddingInput, Prisma.ObjectiveUncheckedCreateWithoutOkrEmbeddingInput>
+  connectOrCreate?: Prisma.ObjectiveCreateOrConnectWithoutOkrEmbeddingInput
+  connect?: Prisma.ObjectiveWhereUniqueInput
+}
+
+export type ObjectiveUpdateOneRequiredWithoutOkrEmbeddingNestedInput = {
+  create?: Prisma.XOR<Prisma.ObjectiveCreateWithoutOkrEmbeddingInput, Prisma.ObjectiveUncheckedCreateWithoutOkrEmbeddingInput>
+  connectOrCreate?: Prisma.ObjectiveCreateOrConnectWithoutOkrEmbeddingInput
+  upsert?: Prisma.ObjectiveUpsertWithoutOkrEmbeddingInput
+  connect?: Prisma.ObjectiveWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ObjectiveUpdateToOneWithWhereWithoutOkrEmbeddingInput, Prisma.ObjectiveUpdateWithoutOkrEmbeddingInput>, Prisma.ObjectiveUncheckedUpdateWithoutOkrEmbeddingInput>
+}
+
 export type ObjectiveCreateWithoutKeyResultsInput = {
   id?: string
   title: string
   isCompleted?: boolean
   createdAt?: Date | string | null
+  okrEmbedding?: Prisma.OkrEmbeddingCreateNestedOneWithoutObjectiveInput
 }
 
 export type ObjectiveUncheckedCreateWithoutKeyResultsInput = {
@@ -333,6 +355,7 @@ export type ObjectiveUncheckedCreateWithoutKeyResultsInput = {
   title: string
   isCompleted?: boolean
   createdAt?: Date | string | null
+  okrEmbedding?: Prisma.OkrEmbeddingUncheckedCreateNestedOneWithoutObjectiveInput
 }
 
 export type ObjectiveCreateOrConnectWithoutKeyResultsInput = {
@@ -356,6 +379,7 @@ export type ObjectiveUpdateWithoutKeyResultsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   isCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  okrEmbedding?: Prisma.OkrEmbeddingUpdateOneWithoutObjectiveNestedInput
 }
 
 export type ObjectiveUncheckedUpdateWithoutKeyResultsInput = {
@@ -363,6 +387,55 @@ export type ObjectiveUncheckedUpdateWithoutKeyResultsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   isCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  okrEmbedding?: Prisma.OkrEmbeddingUncheckedUpdateOneWithoutObjectiveNestedInput
+}
+
+export type ObjectiveCreateWithoutOkrEmbeddingInput = {
+  id?: string
+  title: string
+  isCompleted?: boolean
+  createdAt?: Date | string | null
+  keyResults?: Prisma.KeyResultCreateNestedManyWithoutObjectiveInput
+}
+
+export type ObjectiveUncheckedCreateWithoutOkrEmbeddingInput = {
+  id?: string
+  title: string
+  isCompleted?: boolean
+  createdAt?: Date | string | null
+  keyResults?: Prisma.KeyResultUncheckedCreateNestedManyWithoutObjectiveInput
+}
+
+export type ObjectiveCreateOrConnectWithoutOkrEmbeddingInput = {
+  where: Prisma.ObjectiveWhereUniqueInput
+  create: Prisma.XOR<Prisma.ObjectiveCreateWithoutOkrEmbeddingInput, Prisma.ObjectiveUncheckedCreateWithoutOkrEmbeddingInput>
+}
+
+export type ObjectiveUpsertWithoutOkrEmbeddingInput = {
+  update: Prisma.XOR<Prisma.ObjectiveUpdateWithoutOkrEmbeddingInput, Prisma.ObjectiveUncheckedUpdateWithoutOkrEmbeddingInput>
+  create: Prisma.XOR<Prisma.ObjectiveCreateWithoutOkrEmbeddingInput, Prisma.ObjectiveUncheckedCreateWithoutOkrEmbeddingInput>
+  where?: Prisma.ObjectiveWhereInput
+}
+
+export type ObjectiveUpdateToOneWithWhereWithoutOkrEmbeddingInput = {
+  where?: Prisma.ObjectiveWhereInput
+  data: Prisma.XOR<Prisma.ObjectiveUpdateWithoutOkrEmbeddingInput, Prisma.ObjectiveUncheckedUpdateWithoutOkrEmbeddingInput>
+}
+
+export type ObjectiveUpdateWithoutOkrEmbeddingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  isCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  keyResults?: Prisma.KeyResultUpdateManyWithoutObjectiveNestedInput
+}
+
+export type ObjectiveUncheckedUpdateWithoutOkrEmbeddingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  isCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  keyResults?: Prisma.KeyResultUncheckedUpdateManyWithoutObjectiveNestedInput
 }
 
 
@@ -402,6 +475,7 @@ export type ObjectiveSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   isCompleted?: boolean
   createdAt?: boolean
   keyResults?: boolean | Prisma.Objective$keyResultsArgs<ExtArgs>
+  okrEmbedding?: boolean | Prisma.Objective$okrEmbeddingArgs<ExtArgs>
   _count?: boolean | Prisma.ObjectiveCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["objective"]>
 
@@ -429,6 +503,7 @@ export type ObjectiveSelectScalar = {
 export type ObjectiveOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "isCompleted" | "createdAt", ExtArgs["result"]["objective"]>
 export type ObjectiveInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   keyResults?: boolean | Prisma.Objective$keyResultsArgs<ExtArgs>
+  okrEmbedding?: boolean | Prisma.Objective$okrEmbeddingArgs<ExtArgs>
   _count?: boolean | Prisma.ObjectiveCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ObjectiveIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -438,6 +513,7 @@ export type $ObjectivePayload<ExtArgs extends runtime.Types.Extensions.InternalA
   name: "Objective"
   objects: {
     keyResults: Prisma.$KeyResultPayload<ExtArgs>[]
+    okrEmbedding: Prisma.$OkrEmbeddingPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -839,6 +915,7 @@ readonly fields: ObjectiveFieldRefs;
 export interface Prisma__ObjectiveClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   keyResults<T extends Prisma.Objective$keyResultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Objective$keyResultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KeyResultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  okrEmbedding<T extends Prisma.Objective$okrEmbeddingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Objective$okrEmbeddingArgs<ExtArgs>>): Prisma.Prisma__OkrEmbeddingClient<runtime.Types.Result.GetResult<Prisma.$OkrEmbeddingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1281,6 +1358,25 @@ export type Objective$keyResultsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.KeyResultScalarFieldEnum | Prisma.KeyResultScalarFieldEnum[]
+}
+
+/**
+ * Objective.okrEmbedding
+ */
+export type Objective$okrEmbeddingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OkrEmbedding
+   */
+  select?: Prisma.OkrEmbeddingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OkrEmbedding
+   */
+  omit?: Prisma.OkrEmbeddingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OkrEmbeddingInclude<ExtArgs> | null
+  where?: Prisma.OkrEmbeddingWhereInput
 }
 
 /**

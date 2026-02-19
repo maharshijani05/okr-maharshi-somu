@@ -105,7 +105,18 @@ Now provide a clear, structured, and insightful response.
       throw error;
     }
   }
-
+  async generateEmbedding(text: string) {
+    const result = await this.ai.models.embedContent({
+      model: 'gemini-embedding-001',
+      contents: text,
+    });
+    const vector = result.embeddings?.[0]?.values;
+    console.log('dims:', vector?.length);
+    console.log('vector (first 8):', vector?.slice(0, 8));
+    console.log('embeddings : ', result.embeddings);
+    console.log('embeddings length : ', result.embeddings?.length);
+    return vector;
+  }
   async getChatResponse(prompt: string): Promise<OkrResponse> {
     try {
       const response = await this.ai.models.generateContent({

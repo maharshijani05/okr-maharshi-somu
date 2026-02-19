@@ -13,4 +13,8 @@ export class AiService {
     const data = await this.objectiveService.getAll();
     return this.objectiveAiService.getResponse(query, data);
   }
+
+
+
+
 }

@@ -7,10 +7,14 @@ import { Prisma } from '../generated/prisma/client';
 import { CreateObjectiveWithKeyResultsDto } from './dto/create-objective-with-key-results.dto';
 import { KeyResult } from '../generated/prisma/browser';
 import { ObjectiveStatusDto } from './dto/objective-status.dto';
+import { ObjectiveAiService } from './objective-ai.service';
 
 @Injectable()
 export class ObjectivesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly objectiveAiService: ObjectiveAiService,
+  ) {}
 
   getAll() {
     return this.prisma.objective.findMany({
@@ -37,9 +41,9 @@ export class ObjectivesService {
     return this.prisma.objective.create({ data });
   }
 
-  createWithKeyResults(data: CreateObjectiveWithKeyResultsDto) {
+  async createWithKeyResults(data: CreateObjectiveWithKeyResultsDto) {
     const { keyResults, ...objectiveData } = data;
-    return this.prisma.objective.create({
+    const okr = await this.prisma.objective.create({
       data: {
         ...objectiveData,
         keyResults: {
@@ -50,6 +54,14 @@ export class ObjectivesService {
         keyResults: true,
       },
     });
+    const text = JSON.stringify(okr);
+    const embeddings = await this.objectiveAiService.generateEmbedding(text);
+    const vectorString = `[${embeddings!.join(',')}]`;
+    await this.prisma.$executeRaw`
+      INSERT INTO "OkrEmbedding" ("objectiveId", embedding)
+      VALUES (${okr.id}, ${vectorString}::vector)
+    `;
+    return okr;
   }
 
   async delete(id: string) {
